@@ -1,11 +1,30 @@
 # Rootout Uninstaller
 
+<p align="center">
+  <img src="docs/images/hero.png" alt="Rootout Uninstaller" width="100%">
+</p>
+
 [Türkçe](#türkçe) · [English](#english)
 
 Windows 10/11 için hafif, kurulum gerektirmeyen program kaldırma ve temizlik aracı.
 A lightweight, portable uninstaller and cleanup tool for Windows 10/11.
 
 **[⬇ En son sürümü indir / Download the latest release](https://github.com/itsravn/Rootout-Uninstaller/releases/latest)**
+
+### Ekran görüntüleri / Screenshots
+
+| | |
+|:---:|:---:|
+| <img src="docs/images/programs.png" alt="Programlar / Programs"> | <img src="docs/images/cleanup.png" alt="Temizlik / Cleanup"> |
+| **Programlar:** toplu ve sessiz kaldırma<br>**Programs:** batch and silent uninstall | **Temizlik:** geçici dosyalar ve önbellekler<br>**Cleanup:** temp files and caches |
+| <img src="docs/images/themes.png" alt="Koyu ve açık tema / Dark and light theme"> | <img src="docs/images/settings.png" alt="Ayarlar / Settings"> |
+| **Koyu ve açık tema**<br>**Dark and light theme** | **Ayarlar:** tema, dil, yedekleme<br>**Settings:** theme, language, backup |
+
+<details>
+<summary>Açık tema / Light theme</summary>
+
+<img src="docs/images/programs-light.png" alt="Açık tema / Light theme">
+</details>
 
 ---
 
