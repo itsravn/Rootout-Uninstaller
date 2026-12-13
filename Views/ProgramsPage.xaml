@@ -1,0 +1,1039 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Rootout.Views.ProgramsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Rootout.ViewModels"
+    Background="{ThemeResource AppBackgroundBrush}">
+
+    <Page.Resources>
+        <Style x:Key="DetailRowIconStyle" TargetType="FontIcon">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Foreground" Value="{ThemeResource SecondaryTextBrush}" />
+        </Style>
+        <Style x:Key="DetailLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{ThemeResource SecondaryTextBrush}" />
+        </Style>
+        <Style x:Key="DetailValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="Foreground" Value="{ThemeResource PrimaryTextBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="ListCellTextStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{ThemeResource SecondaryTextBrush}" />
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <!-- Ana Görünüm: Liste + Detay -->
+        <Grid
+            x:Name="MainContent"
+            Padding="32,24,32,24"
+            RowSpacing="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Üst Başlık ve Program Sayısı -->
+            <StackPanel
+                Grid.Row="0"
+                Orientation="Horizontal"
+                Spacing="12">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Style="{StaticResource PageTitleTextStyle}"
+                    Text="{x:Bind ViewModel.TitleText}" />
+                <Border Margin="0,4,0,0" Style="{StaticResource PillBorderStyle}">
+                    <TextBlock
+                        FontSize="12"
+                        Foreground="{ThemeResource SecondaryTextBrush}"
+                        Text="{x:Bind ViewModel.CountSummary, Mode=OneWay}" />
+                </Border>
+            </StackPanel>
+
+            <!-- Özet Kartları -->
+            <Grid Grid.Row="1" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Padding="0" Style="{StaticResource CardBorderStyle}">
+                    <Grid>
+                        <Border Background="{StaticResource BrandGradientSoftBrush}" CornerRadius="12" />
+                        <Grid Padding="16,14" ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource BrandIconTileStyle}">
+                                <FontIcon Glyph="&#xE71D;" Style="{StaticResource BrandIconGlyphStyle}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="0">
+                                <TextBlock Style="{StaticResource StatValueTextStyle}" Text="{x:Bind ViewModel.StatInstalledValue, Mode=OneWay}" />
+                                <TextBlock Style="{StaticResource CardCaptionTextStyle}" Text="{x:Bind ViewModel.StatInstalledLabel}" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+                <Border Grid.Column="1" Padding="0" Style="{StaticResource CardBorderStyle}">
+                    <Grid>
+                        <Border Background="{StaticResource BrandGradientSoftBrush}" CornerRadius="12" />
+                        <Grid Padding="16,14" ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource BrandIconTileStyle}">
+                                <FontIcon Glyph="&#xEDA2;" Style="{StaticResource BrandIconGlyphStyle}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="0">
+                                <TextBlock Style="{StaticResource StatValueTextStyle}" Text="{x:Bind ViewModel.StatTotalSizeValue, Mode=OneWay}" />
+                                <TextBlock Style="{StaticResource CardCaptionTextStyle}" Text="{x:Bind ViewModel.StatTotalSizeLabel}" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+                <Border Grid.Column="2" Padding="0" Style="{StaticResource CardBorderStyle}">
+                    <Grid>
+                        <Border Background="{StaticResource BrandGradientSoftBrush}" CornerRadius="12" />
+                        <Grid Padding="16,14" ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource BrandIconTileStyle}">
+                                <FontIcon Glyph="&#xE823;" Style="{StaticResource BrandIconGlyphStyle}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="0">
+                                <TextBlock Style="{StaticResource StatValueTextStyle}" Text="{x:Bind ViewModel.StatStaleValue, Mode=OneWay}" />
+                                <TextBlock Style="{StaticResource CardCaptionTextStyle}" Text="{x:Bind ViewModel.StatStaleLabel}" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Arama, Disk Seçici, Filtreler, Sıralama ve Yenile -->
+            <Grid Grid.Row="2" ColumnSpacing="8" RowSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="520" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <AutoSuggestBox
+                    Grid.Column="0"
+                    PlaceholderText="{x:Bind ViewModel.SearchPlaceholderText}"
+                    QueryIcon="Find"
+                    Text="{x:Bind ViewModel.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                <DropDownButton Grid.Column="2">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon FontSize="14" Glyph="&#xE71C;" />
+                        <TextBlock Text="{x:Bind ViewModel.FiltersButtonText, Mode=OneWay}" />
+                    </StackPanel>
+                    <DropDownButton.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedRight">
+                            <ToggleMenuFlyoutItem IsChecked="{x:Bind ViewModel.HideWindowsComponents, Mode=TwoWay}" Text="{x:Bind ViewModel.FilterHideWindowsText}">
+                                <ToggleMenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE782;" />
+                                </ToggleMenuFlyoutItem.Icon>
+                            </ToggleMenuFlyoutItem>
+                            <ToggleMenuFlyoutItem IsChecked="{x:Bind ViewModel.HideRuntimesAndDrivers, Mode=TwoWay}" Text="{x:Bind ViewModel.FilterHideRuntimesText}">
+                                <ToggleMenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE964;" />
+                                </ToggleMenuFlyoutItem.Icon>
+                            </ToggleMenuFlyoutItem>
+                            <ToggleMenuFlyoutItem IsChecked="{x:Bind ViewModel.OnlyStale, Mode=TwoWay}" Text="{x:Bind ViewModel.FilterOnlyStaleText}">
+                                <ToggleMenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE823;" />
+                                </ToggleMenuFlyoutItem.Icon>
+                            </ToggleMenuFlyoutItem>
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem Click="ResetFilters_Click" Text="{x:Bind ViewModel.FilterResetText}">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE894;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                        </MenuFlyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+
+                <ComboBox
+                    Grid.Column="3"
+                    HorizontalAlignment="Stretch"
+                    ItemsSource="{x:Bind ViewModel.SortOptions}"
+                    SelectedIndex="{x:Bind ViewModel.SelectedSortOptionIndex, Mode=TwoWay}" />
+
+                <Button
+                    Grid.Column="4"
+                    Click="RefreshButton_Click"
+                    IsEnabled="{x:Bind ViewModel.CanRefresh, Mode=OneWay}"
+                    ToolTipService.ToolTip="{x:Bind ViewModel.RefreshText}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon FontSize="14" Glyph="&#xE72C;" />
+                        <TextBlock Text="{x:Bind ViewModel.RefreshText}" />
+                    </StackPanel>
+                </Button>
+
+                <!-- Disk seçici: tıklanabilir hap (pill) düğmeler; seçili olan dolu renkli -->
+                <ScrollViewer
+                    Grid.Row="1"
+                    Grid.ColumnSpan="5"
+                    HorizontalScrollBarVisibility="Auto"
+                    HorizontalScrollMode="Auto"
+                    VerticalScrollBarVisibility="Disabled"
+                    VerticalScrollMode="Disabled">
+                    <StackPanel
+                        x:Name="DriveChipsPanel"
+                        Padding="0,0,0,2"
+                        Orientation="Horizontal"
+                        Spacing="8" />
+                </ScrollViewer>
+            </Grid>
+
+            <!-- Bilgi Satırı + Toplu Kaldırma Çubuğu -->
+            <StackPanel Grid.Row="3" Spacing="10">
+            <Border
+                Style="{StaticResource InfoBannerStyle}"
+                Visibility="{x:Bind ViewModel.StatusBannerVisibility, Mode=OneWay}">
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon
+                        VerticalAlignment="Top"
+                        Margin="0,1,0,0"
+                        FontSize="16"
+                        Foreground="{ThemeResource AccentTextBrush}"
+                        Glyph="&#xE946;" />
+                    <TextBlock
+                        Grid.Column="1"
+                        FontSize="13"
+                        Foreground="{ThemeResource PrimaryTextBrush}"
+                        Text="{x:Bind ViewModel.StatusBannerText, Mode=OneWay}"
+                        TextWrapping="Wrap" />
+                </Grid>
+            </Border>
+
+            <!-- Toplu kaldırma: en az bir program işaretliyken görünür -->
+            <Border
+                Padding="16,12"
+                Style="{StaticResource CardBorderStyle}"
+                Visibility="{x:Bind ViewModel.BatchBarVisibility, Mode=OneWay}">
+                <Grid>
+                    <!-- Hazır -->
+                    <Grid ColumnSpacing="10" Visibility="{x:Bind ViewModel.BatchIdleVisibility, Mode=OneWay}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="36" Height="36" Style="{StaticResource BrandIconTileStyle}">
+                            <FontIcon FontSize="16" Glyph="&#xE762;" Style="{StaticResource BrandIconGlyphStyle}" />
+                        </Border>
+                        <TextBlock
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource PrimaryTextBrush}"
+                            Text="{x:Bind ViewModel.BatchSelectedSummary, Mode=OneWay}"
+                            TextTrimming="CharacterEllipsis" />
+                        <CheckBox
+                            Grid.Column="2"
+                            MinWidth="0"
+                            VerticalAlignment="Center"
+                            Content="{x:Bind ViewModel.BatchSilentText}"
+                            IsChecked="{x:Bind ViewModel.PreferSilent, Mode=TwoWay}"
+                            ToolTipService.ToolTip="{x:Bind ViewModel.BatchSilentTooltip}" />
+                        <Button
+                            Grid.Column="3"
+                            Click="SelectVisible_Click"
+                            Content="{x:Bind ViewModel.BatchSelectVisibleText}" />
+                        <Button
+                            Grid.Column="4"
+                            Click="ClearChecked_Click"
+                            Content="{x:Bind ViewModel.BatchClearText}" />
+                        <Button
+                            Grid.Column="5"
+                            MinWidth="170"
+                            Click="BatchUninstall_Click"
+                            IsEnabled="{x:Bind ViewModel.CanBatchUninstall, Mode=OneWay}"
+                            Style="{StaticResource AccentButtonStyle}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE74D;" />
+                                <TextBlock FontWeight="SemiBold" Text="{x:Bind ViewModel.BatchUninstallText}" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- Çalışıyor: yüzde + sıradaki program -->
+                    <Grid ColumnSpacing="14" Visibility="{x:Bind ViewModel.BatchRunningVisibility, Mode=OneWay}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ProgressRing Width="24" Height="24" IsActive="{x:Bind ViewModel.IsBatchRunning, Mode=OneWay}" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+                            <Grid>
+                                <TextBlock
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    Foreground="{ThemeResource PrimaryTextBrush}"
+                                    Text="{x:Bind ViewModel.BatchProgressText, Mode=OneWay}" />
+                                <TextBlock
+                                    MaxWidth="520"
+                                    HorizontalAlignment="Right"
+                                    FontSize="12.5"
+                                    Foreground="{ThemeResource SecondaryTextBrush}"
+                                    Text="{x:Bind ViewModel.BatchCurrentText, Mode=OneWay}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                            <ProgressBar
+                                Maximum="100"
+                                Minimum="0"
+                                Value="{x:Bind ViewModel.BatchPercent, Mode=OneWay}" />
+                        </StackPanel>
+                        <Button
+                            Grid.Column="2"
+                            MinWidth="90"
+                            Click="StopBatch_Click"
+                            Content="{x:Bind ViewModel.BatchStopText}"
+                            IsEnabled="{x:Bind ViewModel.CanStopBatch, Mode=OneWay}" />
+                    </Grid>
+                </Grid>
+            </Border>
+            </StackPanel>
+
+            <!-- Ana İçerik -->
+            <Grid Grid.Row="4" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Yükleniyor -->
+                <StackPanel
+                    Grid.Column="0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="12"
+                    Visibility="{x:Bind ViewModel.LoadingVisibility, Mode=OneWay}">
+                    <ProgressRing
+                        Width="40"
+                        Height="40"
+                        IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource PageSubtitleTextStyle}"
+                        Text="{x:Bind ViewModel.LoadingText}" />
+                </StackPanel>
+
+                <!-- Program Tablosu (tek kart içinde) -->
+                <Border
+                    Grid.Column="0"
+                    Padding="0"
+                    Style="{StaticResource CardBorderStyle}"
+                    Visibility="{x:Bind ViewModel.ContentVisibility, Mode=OneWay}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Tablo Başlığı -->
+                        <Border
+                            Grid.Row="0"
+                            Padding="16,8,20,8"
+                            BorderBrush="{ThemeResource SubtleBorderBrush}"
+                            BorderThickness="0,0,0,1">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="96" />
+                                    <ColumnDefinition Width="104" />
+                                    <ColumnDefinition Width="124" />
+                                </Grid.ColumnDefinitions>
+
+                                <Button
+                                    Grid.Column="0"
+                                    Margin="74,0,0,0"
+                                    HorizontalAlignment="Left"
+                                    Click="SortByName_Click"
+                                    Content="{x:Bind ViewModel.NameHeaderText, Mode=OneWay}"
+                                    Style="{StaticResource ColumnHeaderButtonStyle}" />
+                                <Button
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Right"
+                                    Click="SortBySize_Click"
+                                    Content="{x:Bind ViewModel.SizeHeaderText, Mode=OneWay}"
+                                    Style="{StaticResource ColumnHeaderButtonStyle}" />
+                                <Button
+                                    Grid.Column="2"
+                                    HorizontalAlignment="Right"
+                                    Click="SortByInstallDate_Click"
+                                    Content="{x:Bind ViewModel.InstallDateHeaderText, Mode=OneWay}"
+                                    Style="{StaticResource ColumnHeaderButtonStyle}" />
+                                <Button
+                                    Grid.Column="3"
+                                    HorizontalAlignment="Right"
+                                    Click="SortByLastUsed_Click"
+                                    Content="{x:Bind ViewModel.LastUsedHeaderText, Mode=OneWay}"
+                                    Style="{StaticResource ColumnHeaderButtonStyle}" />
+                            </Grid>
+                        </Border>
+
+                        <ListView
+                            x:Name="ProgramsListView"
+                            Grid.Row="1"
+                            ContainerContentChanging="ProgramsListView_ContainerContentChanging"
+                            Padding="0,4,0,4"
+                            ItemsSource="{x:Bind ViewModel.FilteredPrograms}"
+                            SelectedItem="{x:Bind ViewModel.SelectedProgram, Mode=TwoWay}"
+                            SelectionMode="Single">
+                            <ListView.ItemContainerTransitions>
+                                <TransitionCollection>
+                                    <AddDeleteThemeTransition />
+                                </TransitionCollection>
+                            </ListView.ItemContainerTransitions>
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    <Setter Property="Padding" Value="0" />
+                                    <Setter Property="Margin" Value="6,1" />
+                                    <Setter Property="MinHeight" Value="52" />
+                                    <Setter Property="CornerRadius" Value="6" />
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ProgramItemViewModel">
+                                    <Grid>
+                                        <!-- Seçili satır vurgusu -->
+                                        <Grid Visibility="{x:Bind SelectedOverlayVisibility, Mode=OneWay}">
+                                            <Border
+                                                Background="{ThemeResource SelectedRowBackgroundBrush}"
+                                                CornerRadius="6" />
+                                            <Border
+                                                Width="3"
+                                                Height="18"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Center"
+                                                Background="{ThemeResource AccentGreenBrush}"
+                                                CornerRadius="2" />
+                                        </Grid>
+
+                                        <Grid Padding="10,8,14,8" ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="96" />
+                                                <ColumnDefinition Width="104" />
+                                                <ColumnDefinition Width="124" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Toplu kaldırma için işaret -->
+                                            <CheckBox
+                                                Grid.Column="0"
+                                                Width="22"
+                                                MinWidth="0"
+                                                Padding="0"
+                                                VerticalAlignment="Center"
+                                                IsChecked="{x:Bind IsChecked, Mode=TwoWay}" />
+
+                                            <!-- Programın kendi simgesi (yoksa baş harf avatarı) -->
+                                            <Grid
+                                                Grid.Column="1"
+                                                Width="36"
+                                                Height="36"
+                                                VerticalAlignment="Center">
+                                                <Border CornerRadius="10" Visibility="{x:Bind InitialsVisibility, Mode=OneWay}">
+                                                    <Border.Background>
+                                                        <SolidColorBrush Opacity="0.22" Color="{x:Bind AvatarColor}" />
+                                                    </Border.Background>
+                                                    <TextBlock
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        FontSize="13"
+                                                        FontWeight="SemiBold"
+                                                        Text="{x:Bind Initials}">
+                                                        <TextBlock.Foreground>
+                                                            <SolidColorBrush Color="{x:Bind AvatarColor}" />
+                                                        </TextBlock.Foreground>
+                                                    </TextBlock>
+                                                </Border>
+                                                <Border
+                                                    Background="{ThemeResource SubtleFillBrush}"
+                                                    CornerRadius="10"
+                                                    Visibility="{x:Bind IconVisibility, Mode=OneWay}">
+                                                    <Image
+                                                        Width="26"
+                                                        Height="26"
+                                                        Source="{x:Bind Icon, Mode=OneWay}"
+                                                        Stretch="Uniform" />
+                                                </Border>
+                                            </Grid>
+
+                                            <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
+                                                <TextBlock
+                                                    FontFamily="{StaticResource AppFontFamily}"
+                                                    FontSize="14"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="{ThemeResource PrimaryTextBrush}"
+                                                    Text="{x:Bind DisplayName}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                                <TextBlock
+                                                    FontFamily="{StaticResource AppFontFamily}"
+                                                    FontSize="12"
+                                                    Foreground="{ThemeResource SecondaryTextBrush}"
+                                                    Text="{x:Bind PublisherText}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+
+                                            <TextBlock
+                                                Grid.Column="3"
+                                                Foreground="{ThemeResource PrimaryTextBrush}"
+                                                Style="{StaticResource ListCellTextStyle}"
+                                                Text="{x:Bind SizeText}" />
+                                            <TextBlock
+                                                Grid.Column="4"
+                                                Style="{StaticResource ListCellTextStyle}"
+                                                Text="{x:Bind InstallDateText}" />
+                                            <TextBlock
+                                                Grid.Column="5"
+                                                Style="{StaticResource ListCellTextStyle}"
+                                                Text="{x:Bind LastUsedText}"
+                                                ToolTipService.ToolTip="{x:Bind LastUsedTooltip}" />
+                                        </Grid>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                </Border>
+
+                <!-- Sağ Detay Paneli -->
+                <Border
+                    Grid.Column="1"
+                    Width="320"
+                    Style="{StaticResource CardBorderStyle}"
+                    Visibility="{x:Bind ViewModel.DetailPanelVisibility, Mode=OneWay}">
+                    <Grid RowSpacing="16">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Detay Başlığı -->
+                        <StackPanel Grid.Row="0" Spacing="12">
+                            <Grid Width="64" Height="64" HorizontalAlignment="Left">
+                                <Border CornerRadius="16" Visibility="{x:Bind ViewModel.SelectedProgram.InitialsVisibility, Mode=OneWay}">
+                                    <Border.Background>
+                                        <SolidColorBrush Opacity="0.22" Color="{x:Bind ViewModel.SelectedProgram.AvatarColor, Mode=OneWay}" />
+                                    </Border.Background>
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="22"
+                                        FontWeight="SemiBold"
+                                        Text="{x:Bind ViewModel.SelectedProgram.Initials, Mode=OneWay}">
+                                        <TextBlock.Foreground>
+                                            <SolidColorBrush Color="{x:Bind ViewModel.SelectedProgram.AvatarColor, Mode=OneWay}" />
+                                        </TextBlock.Foreground>
+                                    </TextBlock>
+                                </Border>
+                                <Border
+                                    Background="{ThemeResource SubtleFillBrush}"
+                                    CornerRadius="16"
+                                    Visibility="{x:Bind ViewModel.SelectedProgram.IconVisibility, Mode=OneWay}">
+                                    <Image
+                                        Width="44"
+                                        Height="44"
+                                        Source="{x:Bind ViewModel.SelectedProgram.Icon, Mode=OneWay}"
+                                        Stretch="Uniform" />
+                                </Border>
+                            </Grid>
+                            <StackPanel Spacing="2">
+                                <TextBlock
+                                    FontFamily="{StaticResource AppDisplayFontFamily}"
+                                    FontSize="20"
+                                    FontWeight="SemiBold"
+                                    Foreground="{ThemeResource PrimaryTextBrush}"
+                                    Text="{x:Bind ViewModel.SelectedProgram.DisplayName, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    FontSize="13"
+                                    Foreground="{ThemeResource SecondaryTextBrush}"
+                                    Text="{x:Bind ViewModel.SelectedProgram.PublisherText, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Style="{StaticResource PillBorderStyle}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon FontSize="12" Foreground="{ThemeResource SecondaryTextBrush}" Glyph="&#xEDA2;" />
+                                        <TextBlock FontSize="12" Foreground="{ThemeResource PrimaryTextBrush}" Text="{x:Bind ViewModel.SelectedProgram.SizeText, Mode=OneWay}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource PillBorderStyle}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon FontSize="12" Foreground="{ThemeResource SecondaryTextBrush}" Glyph="&#xE8EC;" />
+                                        <TextBlock
+                                            MaxWidth="150"
+                                            FontSize="12"
+                                            Foreground="{ThemeResource PrimaryTextBrush}"
+                                            Text="{x:Bind ViewModel.SelectedProgram.VersionText, Mode=OneWay}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Detay Satırları -->
+                        <ScrollViewer
+                            Grid.Row="1"
+                            Margin="-4,0,-12,0"
+                            Padding="4,0,12,0"
+                            VerticalScrollBarVisibility="Auto">
+                            <StackPanel Spacing="14">
+                                <Rectangle Height="1" Fill="{ThemeResource SubtleBorderBrush}" />
+
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE787;" Style="{StaticResource DetailRowIconStyle}" />
+                                    <StackPanel Grid.Column="1" Spacing="1">
+                                        <TextBlock Style="{StaticResource DetailLabelStyle}" Text="{x:Bind ViewModel.DetailInstallDateLabel}" />
+                                        <TextBlock Style="{StaticResource DetailValueStyle}" Text="{x:Bind ViewModel.SelectedProgram.InstallDateText, Mode=OneWay}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE81C;" Style="{StaticResource DetailRowIconStyle}" />
+                                    <StackPanel Grid.Column="1" Spacing="1">
+                                        <TextBlock Style="{StaticResource DetailLabelStyle}" Text="{x:Bind ViewModel.DetailLastUsedLabel}" />
+                                        <TextBlock
+                                            Style="{StaticResource DetailValueStyle}"
+                                            Text="{x:Bind ViewModel.SelectedProgram.LastUsedText, Mode=OneWay}"
+                                            ToolTipService.ToolTip="{x:Bind ViewModel.SelectedProgram.LastUsedTooltip, Mode=OneWay}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE9D9;" Style="{StaticResource DetailRowIconStyle}" />
+                                    <StackPanel Grid.Column="1" Spacing="1">
+                                        <TextBlock Style="{StaticResource DetailLabelStyle}" Text="{x:Bind ViewModel.DetailSourceLabel}" />
+                                        <TextBlock Style="{StaticResource DetailValueStyle}" Text="{x:Bind ViewModel.SelectedProgram.LastUsedSourceText, Mode=OneWay}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE8B7;" Style="{StaticResource DetailRowIconStyle}" />
+                                    <StackPanel Grid.Column="1" Spacing="1">
+                                        <TextBlock Style="{StaticResource DetailLabelStyle}" Text="{x:Bind ViewModel.DetailInstallLocationLabel}" />
+                                        <TextBlock
+                                            FontSize="12.5"
+                                            Foreground="{ThemeResource SecondaryTextBrush}"
+                                            IsTextSelectionEnabled="True"
+                                            Text="{x:Bind ViewModel.SelectedProgram.InstallLocationText, Mode=OneWay}"
+                                            TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Kaldır -->
+                        <StackPanel Grid.Row="2" Spacing="10">
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="8"
+                                Visibility="{x:Bind ViewModel.UninstallProgressVisibility, Mode=OneWay}">
+                                <ProgressRing Width="16" Height="16" IsActive="{x:Bind ViewModel.IsUninstalling, Mode=OneWay}" />
+                                <TextBlock FontSize="12.5" Foreground="{ThemeResource SecondaryTextBrush}" Text="{x:Bind ViewModel.UninstallingText}" />
+                            </StackPanel>
+
+                            <!-- Kaldırıcı eksik/bozuk uyarısı -->
+                            <Border
+                                Padding="10,6"
+                                Background="{ThemeResource WarningBackgroundBrush}"
+                                CornerRadius="6"
+                                Visibility="{x:Bind ViewModel.UninstallerMissingVisibility, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon FontSize="13" Foreground="{ThemeResource WarningBrush}" Glyph="&#xE7BA;" />
+                                    <TextBlock
+                                        FontSize="12.5"
+                                        Foreground="{ThemeResource WarningBrush}"
+                                        Text="{x:Bind ViewModel.UninstallerMissingText}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Button
+                                Height="40"
+                                HorizontalAlignment="Stretch"
+                                Click="UninstallButton_Click"
+                                IsEnabled="{x:Bind ViewModel.CanUninstall, Mode=OneWay}"
+                                Style="{StaticResource AccentButtonStyle}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon FontSize="14" Glyph="&#xE74D;" />
+                                    <TextBlock FontWeight="SemiBold" Text="{x:Bind ViewModel.UninstallButtonText}" />
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Zorla kaldır: kaldırıcı çalıştırılmaz; onaydan sonra silinecekler listelenir -->
+                            <Button
+                                Height="36"
+                                HorizontalAlignment="Stretch"
+                                Click="ForceUninstallButton_Click"
+                                IsEnabled="{x:Bind ViewModel.CanForceUninstall, Mode=OneWay}"
+                                ToolTipService.ToolTip="{x:Bind ViewModel.ForceUninstallTooltip}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon FontSize="13" Foreground="{ThemeResource DangerBrush}" Glyph="&#xE945;" />
+                                    <TextBlock Foreground="{ThemeResource DangerBrush}" Text="{x:Bind ViewModel.ForceUninstallText}" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Kalıntılar Paneli -->
+        <Grid
+            Padding="32,24,32,24"
+            Visibility="{x:Bind ViewModel.LeftoverPanelVisibility, Mode=OneWay}">
+            <Grid.Transitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromVerticalOffset="24" />
+                </TransitionCollection>
+            </Grid.Transitions>
+
+            <Grid RowSpacing="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" ColumnSpacing="14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="48" Height="48" Style="{StaticResource IconTileStyle}">
+                        <FontIcon FontSize="22" Glyph="&#xE721;" Style="{StaticResource IconTileGlyphStyle}" />
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock
+                            Style="{StaticResource PageTitleTextStyle}"
+                            Text="{x:Bind ViewModel.LeftoverPanelTitle, Mode=OneWay}"
+                            TextTrimming="CharacterEllipsis" />
+                        <TextBlock
+                            Style="{StaticResource PageSubtitleTextStyle}"
+                            Text="{x:Bind ViewModel.LeftoverPanelSubtitle, Mode=OneWay}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+
+                <Border
+                    Grid.Row="1"
+                    Padding="8"
+                    Style="{StaticResource CardBorderStyle}">
+                    <Grid>
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="12"
+                            Visibility="{x:Bind ViewModel.LeftoverScanningVisibility, Mode=OneWay}">
+                            <ProgressRing Width="36" Height="36" IsActive="{x:Bind ViewModel.IsScanningLeftovers, Mode=OneWay}" />
+                            <TextBlock HorizontalAlignment="Center" Style="{StaticResource PageSubtitleTextStyle}" Text="{x:Bind ViewModel.LeftoversScanningText}" />
+                        </StackPanel>
+
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="12"
+                            Visibility="{x:Bind ViewModel.LeftoverDeletingVisibility, Mode=OneWay}">
+                            <ProgressRing Width="36" Height="36" IsActive="{x:Bind ViewModel.IsDeletingLeftovers, Mode=OneWay}" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="15"
+                                FontWeight="SemiBold"
+                                Foreground="{ThemeResource PrimaryTextBrush}"
+                                Text="{x:Bind ViewModel.DeleteProgress.StatusText, Mode=OneWay}" />
+                            <ProgressBar
+                                Width="420"
+                                Maximum="100"
+                                Minimum="0"
+                                Value="{x:Bind ViewModel.DeleteProgress.Percent, Mode=OneWay}" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource CardCaptionTextStyle}"
+                                Text="{x:Bind ViewModel.DeleteProgress.CounterText, Mode=OneWay}" />
+                            <TextBlock
+                                MaxWidth="560"
+                                HorizontalAlignment="Center"
+                                FontSize="12"
+                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                Text="{x:Bind ViewModel.DeleteProgress.CurrentPath, Mode=OneWay}"
+                                TextAlignment="Center"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTipService.ToolTip="{x:Bind ViewModel.DeleteProgress.CurrentPath, Mode=OneWay}" />
+                        </StackPanel>
+
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="10"
+                            Visibility="{x:Bind ViewModel.LeftoverEmptyVisibility, Mode=OneWay}">
+                            <FontIcon
+                                FontSize="36"
+                                Foreground="{ThemeResource AccentTextBrush}"
+                                Glyph="&#xE930;" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="15"
+                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                Text="{x:Bind ViewModel.LeftoversEmptyText}"
+                                TextAlignment="Center"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <Border
+                            MaxWidth="560"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Padding="18,14"
+                            Style="{StaticResource InfoBannerStyle}"
+                            Visibility="{x:Bind ViewModel.LeftoverResultVisibility, Mode=OneWay}">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <FontIcon
+                                    VerticalAlignment="Top"
+                                    FontSize="18"
+                                    Foreground="{ThemeResource AccentTextBrush}"
+                                    Glyph="&#xE930;" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    FontSize="14"
+                                    Foreground="{ThemeResource PrimaryTextBrush}"
+                                    Text="{x:Bind ViewModel.LeftoverResultMessage, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+
+                        <ScrollViewer
+                            Padding="0,0,8,0"
+                            VerticalScrollBarVisibility="Auto"
+                            Visibility="{x:Bind ViewModel.LeftoverListVisibility, Mode=OneWay}">
+                            <ItemsRepeater ItemsSource="{x:Bind ViewModel.LeftoverCandidates}">
+                                <ItemsRepeater.Layout>
+                                    <StackLayout Spacing="4" />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:LeftoverItemViewModel">
+                                        <Border
+                                            Padding="12,10"
+                                            Background="{ThemeResource SubtleFillBrush}"
+                                            CornerRadius="6">
+                                            <Grid ColumnSpacing="12">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <CheckBox
+                                                    Grid.Column="0"
+                                                    MinWidth="0"
+                                                    VerticalAlignment="Center"
+                                                    IsChecked="{x:Bind IsChecked, Mode=TwoWay}" />
+
+                                                <Border
+                                                    Grid.Column="1"
+                                                    Width="32"
+                                                    Height="32"
+                                                    Background="{ThemeResource SubtleFillBrush}"
+                                                    CornerRadius="6">
+                                                    <FontIcon
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        FontSize="15"
+                                                        Foreground="{ThemeResource SecondaryTextBrush}"
+                                                        Glyph="{x:Bind IconGlyph}" />
+                                                </Border>
+
+                                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="2">
+                                                    <TextBlock
+                                                        FontSize="13"
+                                                        Foreground="{ThemeResource PrimaryTextBrush}"
+                                                        Text="{x:Bind FullPath}"
+                                                        TextTrimming="CharacterEllipsis"
+                                                        ToolTipService.ToolTip="{x:Bind FullPath}" />
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <FontIcon
+                                                            FontSize="11"
+                                                            Foreground="{ThemeResource AccentTextBrush}"
+                                                            Glyph="&#xE71B;" />
+                                                        <TextBlock
+                                                            FontSize="12"
+                                                            Foreground="{ThemeResource SecondaryTextBrush}"
+                                                            Text="{x:Bind OwnerText}"
+                                                            TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+                                                    <TextBlock
+                                                        FontSize="11.5"
+                                                        FontStyle="Italic"
+                                                        Foreground="{ThemeResource TertiaryTextBrush}"
+                                                        Text="{x:Bind NoteText}"
+                                                        TextWrapping="Wrap"
+                                                        Visibility="{x:Bind NoteVisibility}" />
+                                                </StackPanel>
+
+                                                <TextBlock
+                                                    Grid.Column="3"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="12.5"
+                                                    Foreground="{ThemeResource SecondaryTextBrush}"
+                                                    Text="{x:Bind SizeText}" />
+
+                                                <Grid Grid.Column="4" MinWidth="88" VerticalAlignment="Center">
+                                                    <Border
+                                                        HorizontalAlignment="Right"
+                                                        Background="{ThemeResource SelectedRowBackgroundBrush}"
+                                                        BorderBrush="{ThemeResource SelectedRowBorderBrush}"
+                                                        Style="{StaticResource PillBorderStyle}"
+                                                        Visibility="{x:Bind SafeBadgeVisibility}">
+                                                        <TextBlock
+                                                            FontSize="11.5"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{ThemeResource AccentTextBrush}"
+                                                            Text="{x:Bind RiskText}" />
+                                                    </Border>
+                                                    <Border
+                                                        HorizontalAlignment="Right"
+                                                        Background="{ThemeResource WarningBackgroundBrush}"
+                                                        BorderBrush="{ThemeResource TransparentBrush}"
+                                                        Style="{StaticResource PillBorderStyle}"
+                                                        Visibility="{x:Bind UncertainBadgeVisibility}">
+                                                        <TextBlock
+                                                            FontSize="11.5"
+                                                            FontWeight="SemiBold"
+                                                            Foreground="{ThemeResource WarningBrush}"
+                                                            Text="{x:Bind RiskText}" />
+                                                    </Border>
+                                                </Grid>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="2" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                        Grid.Column="0"
+                        VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="{ThemeResource SecondaryTextBrush}"
+                        Text="{x:Bind ViewModel.SelectedLeftoversSummary, Mode=OneWay}" />
+
+                    <!-- İsteğe bağlı yönetici izni: yetki yüzünden atlanan öğeler varsa görünür -->
+                    <StackPanel
+                        Grid.Column="1"
+                        Orientation="Horizontal"
+                        Spacing="8">
+                        <StackPanel
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            Visibility="{x:Bind ViewModel.ElevatingVisibility, Mode=OneWay}">
+                            <ProgressRing Width="16" Height="16" IsActive="{x:Bind ViewModel.IsElevating, Mode=OneWay}" />
+                            <TextBlock FontSize="12.5" Foreground="{ThemeResource SecondaryTextBrush}" Text="{x:Bind ViewModel.ElevationRunningText}" />
+                        </StackPanel>
+                        <Button
+                            Click="ElevateLeftoversButton_Click"
+                            IsEnabled="{x:Bind ViewModel.CanElevate, Mode=OneWay}"
+                            ToolTipService.ToolTip="{x:Bind ViewModel.ElevationTooltip}"
+                            Visibility="{x:Bind ViewModel.ElevationOfferVisibility, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon FontSize="14" Foreground="{ThemeResource WarningBrush}" Glyph="&#xEA18;" />
+                                <TextBlock Text="{x:Bind ViewModel.ElevationButtonText, Mode=OneWay}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <Button
+                        Grid.Column="2"
+                        MinWidth="110"
+                        Click="SkipLeftoversButton_Click"
+                        Content="{x:Bind ViewModel.LeftoversSkipText}" />
+
+                    <Button
+                        Grid.Column="3"
+                        MinWidth="150"
+                        Click="DeleteLeftoversButton_Click"
+                        IsEnabled="{x:Bind ViewModel.CanDeleteSelectedLeftovers, Mode=OneWay}"
+                        Style="{StaticResource AccentButtonStyle}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontSize="14" Glyph="&#xE74D;" />
+                            <TextBlock FontWeight="SemiBold" Text="{x:Bind ViewModel.LeftoversDeleteSelectedText}" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

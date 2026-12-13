@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Rootout.Views.CleanupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Rootout.ViewModels"
+    xmlns:views="using:Rootout.Views"
+    Background="{ThemeResource AppBackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="32,24,32,32" Spacing="16">
+
+            <!-- Üst Başlık (gradyanlı kahraman kartı) -->
+            <Border Padding="0" Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Border Background="{StaticResource BrandGradientSoftBrush}" CornerRadius="12" />
+                    <Grid Padding="24,20" ColumnSpacing="18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Width="56"
+                            Height="56"
+                            CornerRadius="16"
+                            Style="{StaticResource BrandIconTileStyle}">
+                            <FontIcon FontSize="26" Glyph="&#xEA99;" Style="{StaticResource BrandIconGlyphStyle}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                            <TextBlock Style="{StaticResource PageTitleTextStyle}" Text="{x:Bind ViewModel.TitleText}" />
+                            <TextBlock Style="{StaticResource PageSubtitleTextStyle}" Text="{x:Bind ViewModel.SubtitleText}" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Son Temizlik Özeti -->
+            <Border Style="{StaticResource InfoBannerStyle}" Visibility="{x:Bind ViewModel.LastCleanupVisibility, Mode=OneWay}">
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon
+                        VerticalAlignment="Center"
+                        FontSize="16"
+                        Foreground="{ThemeResource AccentTextBrush}"
+                        Glyph="&#xE930;" />
+                    <TextBlock
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="{ThemeResource PrimaryTextBrush}"
+                        Text="{x:Bind ViewModel.LastCleanupSummary, Mode=OneWay}"
+                        TextWrapping="Wrap" />
+                </Grid>
+            </Border>
+
+            <!-- Kategori Kartları (geniş pencerede iki sütun) -->
+            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Categories}">
+                <ItemsRepeater.Layout>
+                    <UniformGridLayout
+                        ItemsStretch="Fill"
+                        MinColumnSpacing="12"
+                        MinItemHeight="168"
+                        MinItemWidth="400"
+                        MinRowSpacing="12" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CleanupCategoryItemViewModel">
+                        <Border Padding="18,16" Style="{StaticResource CardBorderStyle}">
+                            <Grid RowSpacing="10">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <!-- Üst: İkon, Ad ve Boyut -->
+                                <Grid Grid.Row="0" ColumnSpacing="14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Style="{StaticResource BrandIconTileStyle}">
+                                        <FontIcon Glyph="{x:Bind IconGlyph}" Style="{StaticResource BrandIconGlyphStyle}" />
+                                    </Border>
+
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        FontSize="15"
+                                        Style="{StaticResource CardTitleTextStyle}"
+                                        Text="{x:Bind Name}" />
+
+                                    <Grid Grid.Column="2" VerticalAlignment="Center">
+                                        <StackPanel
+                                            Orientation="Horizontal"
+                                            Spacing="8"
+                                            Visibility="{x:Bind ScanningVisibility, Mode=OneWay}">
+                                            <ProgressRing
+                                                Width="16"
+                                                Height="16"
+                                                IsActive="{x:Bind IsScanning, Mode=OneWay}" />
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                FontSize="12.5"
+                                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                                Text="{x:Bind ScanningText}" />
+                                        </StackPanel>
+
+                                        <TextBlock
+                                            HorizontalAlignment="Right"
+                                            FontFamily="{StaticResource AppDisplayFontFamily}"
+                                            FontSize="22"
+                                            FontWeight="SemiBold"
+                                            Foreground="{ThemeResource PrimaryTextBrush}"
+                                            Text="{x:Bind SizeText, Mode=OneWay}"
+                                            Visibility="{x:Bind ResultVisibility, Mode=OneWay}" />
+                                    </Grid>
+                                </Grid>
+
+                                <!-- Orta: Açıklama ve Sonuç -->
+                                <StackPanel Grid.Row="1" Spacing="4">
+                                    <TextBlock
+                                        MaxLines="2"
+                                        Style="{StaticResource CardCaptionTextStyle}"
+                                        FontSize="13"
+                                        Text="{x:Bind Description}"
+                                        TextTrimming="CharacterEllipsis" />
+                                    <TextBlock
+                                        FontSize="12"
+                                        FontWeight="SemiBold"
+                                        Foreground="{ThemeResource AccentTextBrush}"
+                                        Text="{x:Bind StatusMessage, Mode=OneWay}"
+                                        TextWrapping="Wrap"
+                                        Visibility="{x:Bind StatusMessageVisibility, Mode=OneWay}" />
+                                </StackPanel>
+
+                                <!-- Alt: Dosya Sayısı ve Temizle -->
+                                <Grid Grid.Row="2" ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border
+                                        HorizontalAlignment="Left"
+                                        Style="{StaticResource PillBorderStyle}"
+                                        Visibility="{x:Bind FileCountVisibility, Mode=OneWay}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon FontSize="12" Foreground="{ThemeResource SecondaryTextBrush}" Glyph="&#xE8B7;" />
+                                            <TextBlock
+                                                FontSize="12"
+                                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                                Text="{x:Bind FileCountText, Mode=OneWay}" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Grid Grid.Column="1" MinWidth="110">
+                                        <Button
+                                            MinWidth="110"
+                                            HorizontalAlignment="Right"
+                                            Command="{x:Bind CleanCommand}"
+                                            IsEnabled="{x:Bind CanClean, Mode=OneWay}"
+                                            Style="{StaticResource AccentButtonStyle}"
+                                            Visibility="{x:Bind CleanButtonVisibility, Mode=OneWay}">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <FontIcon FontSize="14" Glyph="&#xE74D;" />
+                                                <TextBlock FontWeight="SemiBold" Text="{x:Bind CleanButtonText}" />
+                                            </StackPanel>
+                                        </Button>
+                                        <ProgressRing
+                                            Width="22"
+                                            Height="22"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            IsActive="{x:Bind IsCleaning, Mode=OneWay}"
+                                            Visibility="{x:Bind CleaningProgressVisibility, Mode=OneWay}" />
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+
+            <!-- Belgeler Temizliği (kaldırılmış uygulamalardan kalan belgeler) -->
+            <views:DocumentsCleanupPanel Margin="0,8,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

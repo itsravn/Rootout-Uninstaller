@@ -1,0 +1,75 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Check tag matches project version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          [xml]$csproj = Get-Content Rootout.csproj
+          $version = ($csproj.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
+          if ("v$version" -ne "${{ github.ref_name }}") {
+            Write-Error "Tag ${{ github.ref_name }} does not match <Version>$version</Version> in Rootout.csproj."
+            exit 1
+          }
+
+      - name: Build, test and package
+        shell: pwsh
+        run: ./publish.ps1
+
+      - name: Collect release files
+        id: files
+        shell: pwsh
+        run: |
+          [xml]$csproj = Get-Content Rootout.csproj
+          $version = ($csproj.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
+          $out = Join-Path $PWD "release"
+          New-Item -ItemType Directory -Path $out | Out-Null
+          Copy-Item "dist/Rootout-v$version/Rootout.exe" $out
+          Copy-Item "dist/Rootout-v$version-win-x64.zip" $out
+          $lines = Get-ChildItem $out -File | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)"
+          }
+          Set-Content -Path (Join-Path $out "SHA256SUMS.txt") -Value $lines -Encoding ASCII
+          Get-Content (Join-Path $out "SHA256SUMS.txt")
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rootout-v${{ steps.files.outputs.version }}-win-x64
+          path: release/*
+
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @"
+          ## Rootout ${{ github.ref_name }}
+
+          **TR:** ``Rootout.exe`` dosyasını indirip çalıştırın, kurulum gerekmez. Uygulama imzasız olduğu için SmartScreen uyarısında *Daha fazla bilgi → Yine de çalıştır* seçin.
+
+          **EN:** Download ``Rootout.exe`` and run it, no installation needed. The app is unsigned, so on the SmartScreen prompt choose *More info → Run anyway*.
+
+          Windows 10 (1809+) / Windows 11, x64. SHA-256: ``SHA256SUMS.txt``
+          "@
+          gh release create "${{ github.ref_name }}" release/* --title "Rootout ${{ github.ref_name }}" --notes $notes
