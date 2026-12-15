@@ -4,10 +4,22 @@
   <img src="docs/images/hero.png" alt="Rootout Uninstaller" width="100%">
 </p>
 
+<p align="center">
+  <a href="https://github.com/itsravn/Rootout-Uninstaller/releases/latest"><img src="https://img.shields.io/github/v/release/itsravn/Rootout-Uninstaller?style=flat-square&color=7c5cff" alt="Latest release"></a>
+  <a href="https://github.com/itsravn/Rootout-Uninstaller/releases"><img src="https://img.shields.io/github/downloads/itsravn/Rootout-Uninstaller/total?style=flat-square&color=7c5cff" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows" alt="Windows 10 | 11">
+  <img src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&logo=dotnet" alt=".NET 10">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/itsravn/Rootout-Uninstaller?style=flat-square" alt="MIT License"></a>
+  <a href="https://github.com/itsravn/Rootout-Uninstaller/stargazers"><img src="https://img.shields.io/github/stars/itsravn/Rootout-Uninstaller?style=flat-square" alt="Stars"></a>
+</p>
+
 [Türkçe](#türkçe) · [English](#english)
 
-Windows 10/11 için hafif, kurulum gerektirmeyen program kaldırma ve temizlik aracı.
-A lightweight, portable uninstaller and cleanup tool for Windows 10/11.
+Windows 10/11 için ücretsiz, açık kaynak ve kurulum gerektirmeyen program kaldırma aracı. Programı kaldırır, ardından geride kalan dosya ve kayıt defteri kalıntılarını bulup temizler.
+A free, open-source and portable uninstaller for Windows 10/11. It removes programs, then finds and cleans the leftover files and registry keys they leave behind.
+
+> **Revo Uninstaller, BCUninstaller (Bulk Crap Uninstaller), IObit Uninstaller ya da Geek Uninstaller'a hafif bir alternatif arıyorsanız** Rootout tek bir EXE: reklam yok, telemetri yok, yönetici izni gerekmez.
+> **Looking for a lightweight alternative to Revo Uninstaller, BCUninstaller (Bulk Crap Uninstaller), IObit Uninstaller or Geek Uninstaller?** Rootout is a single EXE: no ads, no telemetry, no admin rights required.
 
 **[⬇ En son sürümü indir / Download the latest release](https://github.com/itsravn/Rootout-Uninstaller/releases/latest)**
 
@@ -113,6 +125,10 @@ Pushing a `v*` tag makes GitHub Actions build with the same script and attach th
 - Store (UWP / MSIX) apps are not listed.
 - `HKLM\Software` leftovers are not scanned.
 - `win-x64` only; no ARM64 build.
+
+## Katkı / Contributing
+Hata bildirimi ve öneriler için [Issues](https://github.com/itsravn/Rootout-Uninstaller/issues) açabilirsiniz. Rootout işinize yaradıysa repoya ⭐ vermek daha çok kişinin bulmasına yardım eder.
+Bug reports and ideas are welcome in [Issues](https://github.com/itsravn/Rootout-Uninstaller/issues). If Rootout helped you, a ⭐ helps others find it.
 
 ## License
 [MIT](LICENSE)
